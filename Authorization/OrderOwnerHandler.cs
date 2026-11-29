@@ -14,7 +14,7 @@ public class OrderOwnerHandler : AuthorizationHandler<OperationAuthorizationRequ
     {
         var userId = context.User
             .FindFirstValue(ClaimTypes.NameIdentifier);
-
+        // this replaces "[Authorize(Roles = "Admin, Customer")]" from restautant contoller
         if (context.User.IsInRole("Customer") &&
             order.CustomerId.ToString() == userId)
         {

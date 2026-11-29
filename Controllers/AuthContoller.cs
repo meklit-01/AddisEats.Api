@@ -1,4 +1,3 @@
-
 using AddisEats.Api.Services.UserServices;
 using AddisEats.Api.Services.AuthServices;
 using AddisEats.Api.DTOs;
@@ -6,6 +5,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using AddisEats.Api.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
+
 
 namespace AddisEats.Api.Controllers;
 
@@ -27,6 +28,7 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
+    [EnableRateLimiting("auth")]
     [AllowAnonymous]
     [HttpPost("login")]
     public ActionResult<LoginResponseDTO> Login(LoginDTO request)

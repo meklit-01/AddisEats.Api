@@ -4,6 +4,7 @@ using AddisEats.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using AddisEats.Api.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace AddisEats.Api.Controllers;
 
@@ -49,6 +50,7 @@ public class OrderController : ControllerBase
 
         return Ok(order);
     }
+    [EnableRateLimiting("orders")]
     [HttpPost]
     public IActionResult CreateOrder([FromBody] CreateOrderDTO createDTO)
     {
