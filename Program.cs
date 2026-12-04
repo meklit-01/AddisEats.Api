@@ -18,6 +18,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.OpenApi;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
+using AddisEats.Api.Services.FileServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -64,6 +65,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddScoped<IMenuItemService, MenuItemService>();
 builder.Services.AddScoped<IRestaurantService, RestaurantService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IFileStorage, FileStorage>();
 
 var allowedOrigins = builder.Configuration
     .GetSection("AllowedOrigins")

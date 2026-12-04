@@ -1,0 +1,8 @@
+ORDER CONFIRMED!
+
+Dear {{CustomerName}},
+Your Addis Eats order has been confirmed.
+Order Reference: {{OrderReference}}
+Total: {{TotalEtb}}
+Order Time: {{OrderTime}}
+Thak you for choosing Addis Eats!
