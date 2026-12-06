@@ -19,6 +19,8 @@ using Microsoft.OpenApi;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
 using AddisEats.Api.Services.FileServices;
+using AddisEats.Api.Service.NotificationServices;
+using AddisEats.Api.Services.NotificationServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,6 +68,9 @@ builder.Services.AddScoped<IMenuItemService, MenuItemService>();
 builder.Services.AddScoped<IRestaurantService, RestaurantService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IFileStorage, FileStorage>();
+builder.Services.AddScoped<IEmailSender, EmailSender>();
+builder.Services.AddScoped<EmailTemplateRenderer>();
+builder.Services.AddScoped<OrderConfimationEmailService>();
 
 var allowedOrigins = builder.Configuration
     .GetSection("AllowedOrigins")
