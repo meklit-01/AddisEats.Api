@@ -8,4 +8,5 @@ public interface IOrderService
 {
 	Order? GetById(int id);
 	Result<Order> CreateOrder(CreateOrderDTO createDTO);
+	Task<Result<Order>> UpdateOrderStatus(int orderId, string newStatus);
 }

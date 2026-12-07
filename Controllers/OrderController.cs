@@ -66,7 +66,22 @@ public class OrderController : ControllerBase
         var order = result.Value;
 
         return CreatedAtAction(
-            nameof(GetById),
+            nameof(GetById), 
             new { id = order.Id }, order);
     }
-}
+    [HttpPut("{id}/status")]
+    public async Task<IActionResult> UpdateOrderStatus(int id, [FromBody] string newStatus)
+    {
+        var updateResult = await _orderService.UpdateOrderStatus(id, newStatus);
+
+        if (!updateResult.IsSuccess)
+        {
+            return Problem(
+                title: updateResult.Error?.Message,
+                statusCode: updateResult.Error?.Status,
+                detail: updateResult.Error?.Code);
+        }
+
+        return Ok(updateResult.Value);
+    }
+    }

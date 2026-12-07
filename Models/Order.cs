@@ -12,5 +12,6 @@ public class Order
 	public int Quantity { get; set; }
 	public decimal TotalAmount { get; set; }
 	public bool IsPaid { get; set; } = false;
+	public string Status { get; set; } = string.Empty;
 
 }

@@ -21,12 +21,15 @@ using System.Threading.RateLimiting;
 using AddisEats.Api.Services.FileServices;
 using AddisEats.Api.Service.NotificationServices;
 using AddisEats.Api.Services.NotificationServices;
+using AddisEats.Api.Hubs;
+using AddisEats.Api.Services.HubNotificationService;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSignalR();
 
 // Configure Swagger
 builder.Services.AddSwaggerGen(options =>
@@ -71,6 +74,7 @@ builder.Services.AddScoped<IFileStorage, FileStorage>();
 builder.Services.AddScoped<IEmailSender, EmailSender>();
 builder.Services.AddScoped<EmailTemplateRenderer>();
 builder.Services.AddScoped<OrderConfimationEmailService>();
+builder.Services.AddScoped<OrderNotifier>();
 
 var allowedOrigins = builder.Configuration
     .GetSection("AllowedOrigins")
@@ -199,6 +203,7 @@ app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.MapHub<OrderHub>("/hubs/orderss");
 
 app.MapControllers();
 
